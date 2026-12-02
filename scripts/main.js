@@ -204,7 +204,68 @@
   }
 
   /* ---------------------------------------------------------
-     7. Fill any footer year placeholders.
+     7. Custom cursor: a glowing dot + trailing ring.
+     Only on fine-pointer (mouse) devices; touch keeps the
+     native cursor. Native cursor stays if this fails.
+  --------------------------------------------------------- */
+  function initCustomCursor() {
+    var fine = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+    if (!fine) return;
+
+    var dot = document.createElement("div");
+    dot.className = "cursor-dot";
+    var ring = document.createElement("div");
+    ring.className = "cursor-ring";
+    document.body.appendChild(dot);
+    document.body.appendChild(ring);
+    document.body.classList.add("has-cursor");
+
+    var mx = 0, my = 0, rx = 0, ry = 0, shown = false;
+    var ease = prefersReducedMotion ? 1 : 0.2;
+    var hoverSel = "a, button, .card, .skill, input, textarea, [role='button']";
+
+    function place(el, x, y) {
+      el.style.transform = "translate(" + x + "px," + y + "px) translate(-50%,-50%)";
+    }
+
+    document.addEventListener("mousemove", function (e) {
+      mx = e.clientX; my = e.clientY;
+      place(dot, mx, my);
+      if (!shown) {
+        shown = true;
+        dot.classList.add("is-active");
+        ring.classList.add("is-active");
+      }
+    }, { passive: true });
+
+    document.addEventListener("mouseout", function (e) {
+      if (!e.relatedTarget) {
+        shown = false;
+        dot.classList.remove("is-active");
+        ring.classList.remove("is-active");
+      }
+    });
+
+    document.addEventListener("mouseover", function (e) {
+      if (e.target.closest && e.target.closest(hoverSel)) ring.classList.add("is-hover");
+    });
+    document.addEventListener("mouseout", function (e) {
+      var fromInteractive = e.target.closest && e.target.closest(hoverSel);
+      var toInteractive = e.relatedTarget && e.relatedTarget.closest &&
+                          e.relatedTarget.closest(hoverSel);
+      if (fromInteractive && !toInteractive) ring.classList.remove("is-hover");
+    });
+
+    (function loop() {
+      rx += (mx - rx) * ease;
+      ry += (my - ry) * ease;
+      place(ring, rx, ry);
+      window.requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------------------------------------------------------
+     8. Fill any footer year placeholders.
   --------------------------------------------------------- */
   function initYear() {
     var el = document.getElementById("year");
@@ -223,6 +284,7 @@
       initSmoothScroll,
       initReveal,
       initBackToTop,
+      initCustomCursor,
       initYear
     ].forEach(function (fn) {
       try {

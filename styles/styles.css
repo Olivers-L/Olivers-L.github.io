@@ -67,6 +67,26 @@ body {
 .hud__rail--left  { left: calc(50% - (var(--maxw) / 2) - 44px); }
 .hud__rail--right { left: calc(50% + (var(--maxw) / 2) + 34px); }
 
+/* a glowing dot that scans down each rail */
+.hud__rail::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.8);
+  animation: hud-scan 5s linear infinite;
+}
+.hud__rail--right::after { animation-delay: 2.5s; }
+@keyframes hud-scan {
+  0%   { top: 0;    opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
 .hud__text {
   position: fixed;
   top: 50%;
@@ -520,6 +540,48 @@ a:focus-visible { text-shadow: var(--glow); }
   background: rgba(0, 255, 65, 0.12);
   box-shadow: var(--glow);
 }
+
+/* ===================== CUSTOM CURSOR ===================== */
+/* Enabled by JS only on fine-pointer devices; native cursor stays
+   if JS is off or on touch. */
+body.has-cursor,
+body.has-cursor a,
+body.has-cursor button,
+body.has-cursor * { cursor: none !important; }
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10001;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+  box-shadow: var(--glow);
+}
+.cursor-ring {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--green);
+  transition: width 0.18s ease, height 0.18s ease, background 0.18s ease,
+              border-color 0.18s ease;
+}
+.cursor-ring.is-hover {
+  width: 46px;
+  height: 46px;
+  background: rgba(0, 255, 65, 0.08);
+  box-shadow: var(--glow);
+}
+.cursor-dot.is-active,
+.cursor-ring.is-active { opacity: 1; }
 
 /* ===================== ENTRANCE ANIMATION ===================== */
 .reveal {
