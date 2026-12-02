@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Projects by Olivers Liepiņš — SecureCrypt, Face Anonymizer, and a Website Monitoring tool." />
+  <title>Olivers Liepiņš // Projects</title>
+  <link rel="stylesheet" href="styles/styles.css" />
+  <script src="scripts/main.js" defer></script>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <div class="hud" aria-hidden="true">
+    <span class="hud__rail hud__rail--left"></span>
+    <span class="hud__rail hud__rail--right"></span>
+    <span class="hud__text hud__text--left">SYS::ONLINE &mdash; SECURE CHANNEL</span>
+    <span class="hud__text hud__text--right">TALLINN &middot; 59.43&deg;N 24.75&deg;E</span>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="index.html">
+        <span class="nav__prompt">&gt;</span> Olivers Liepiņš<span class="cursor" aria-hidden="true">_</span>
+      </a>
+      <nav aria-label="Primary">
+        <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav__menu" id="nav-menu">
+          <li><a href="index.html">// home</a></li>
+          <li><a href="about.html">// about</a></li>
+          <li><a href="projects.html" class="is-active" aria-current="page">// projects</a></li>
+          <li><a href="contact.html">// contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-head">
+    <p class="crumbs"><a href="index.html">home</a><span class="sep">/</span>projects</p>
+    <h1>// projects</h1>
+  </div>
+
+  <main id="main">
+    <section class="section" aria-label="Project list">
+      <div class="projects">
+        <!-- Card 1 -->
+        <article class="card">
+          <header class="card__head">
+            <h3 class="card__title">SecureCrypt</h3>
+            <span class="card__id" aria-hidden="true">#001</span>
+          </header>
+          <p class="card__desc">A sleek, black-themed web tool for AES-GCM encryption. Uses 256-bit authenticated encryption for both confidentiality and integrity, with instant encrypt/decrypt and copy-to-clipboard — no installation required.</p>
+          <ul class="tags" aria-label="Technologies used">
+            <li>Python</li>
+            <li>Flask</li>
+            <li>cryptography</li>
+            <li>AES-GCM</li>
+          </ul>
+          <a class="card__link" href="https://github.com/Olivers-L/securecrypt" target="_blank" rel="noopener">View project &rarr;</a>
+        </article>
+        <!-- Card 2 -->
+        <article class="card">
+          <header class="card__head">
+            <h3 class="card__title">Face Anonymizer</h3>
+            <span class="card__id" aria-hidden="true">#002</span>
+          </header>
+          <p class="card__desc">Real-time webcam face anonymization (blur, grayscale, pixelation, and noise) built to protect identities in CCTV footage. Tracking-based smoothing keeps faces anonymized even through brief detection dropouts, running in real time on consumer hardware.</p>
+          <ul class="tags" aria-label="Technologies used">
+            <li>Python</li>
+            <li>MediaPipe</li>
+            <li>OpenCV</li>
+            <li>NumPy</li>
+          </ul>
+          <a class="card__link" href="https://github.com/Olivers-L/face-anonymizer" target="_blank" rel="noopener">View project &rarr;</a>
+        </article>
+        <!-- Card 3 -->
+        <article class="card">
+          <header class="card__head">
+            <h3 class="card__title">Website Monitoring &amp; Alert Tool</h3>
+            <span class="card__id" aria-hidden="true">#003</span>
+          </header>
+          <p class="card__desc">A Python CLI uptime monitor with a modern, colored terminal interface. Supports configurable check intervals, response-time warnings, and detection of DNS failures, timeouts, and connection errors.</p>
+          <ul class="tags" aria-label="Technologies used">
+            <li>Python</li>
+            <li>requests</li>
+            <li>Rich</li>
+            <li>argparse</li>
+          </ul>
+          <a class="card__link" href="https://github.com/Olivers-L/Website-Monitoring-Alert-Tool" target="_blank" rel="noopener">View project &rarr;</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year">2026</span> Olivers Liepiņš</p>
+    <ul class="footer__nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </footer>
+
+  <button class="backtotop" type="button" aria-label="Back to top">&uarr;</button>
+</body>
+</html>

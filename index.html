@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Olivers Liepiņš — Cybersecurity Engineering student at TalTech. C &amp; Python, cybersecurity and networking." />
+  <title>Olivers Liepiņš // Home</title>
+  <link rel="stylesheet" href="styles/styles.css" />
+  <script src="scripts/main.js" defer></script>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <div class="hud" aria-hidden="true">
+    <span class="hud__rail hud__rail--left"></span>
+    <span class="hud__rail hud__rail--right"></span>
+    <span class="hud__text hud__text--left">SYS::ONLINE &mdash; SECURE CHANNEL</span>
+    <span class="hud__text hud__text--right">TALLINN &middot; 59.43&deg;N 24.75&deg;E</span>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== NAV (shared across all pages) ===== -->
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="index.html">
+        <span class="nav__prompt">&gt;</span> Olivers Liepiņš<span class="cursor" aria-hidden="true">_</span>
+      </a>
+      <nav aria-label="Primary">
+        <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav__menu" id="nav-menu">
+          <li><a href="index.html" class="is-active" aria-current="page">// home</a></li>
+          <li><a href="about.html">// about</a></li>
+          <li><a href="projects.html">// projects</a></li>
+          <li><a href="contact.html">// contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== HERO ===== -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero__panel">
+        <p class="hero__meta">
+          <span class="dot dot--green"></span>
+          <span class="dot dot--dim"></span>
+          <span class="dot dot--dim"></span>
+          &nbsp;SYSTEM ONLINE
+        </p>
+        <h1 class="hero__name">Olivers Liepiņš</h1>
+        <p class="hero__role">
+          <span class="hero__prompt">&gt;</span>
+          <span id="typed" class="hero__typed" aria-hidden="true"></span>
+          <span class="cursor" id="type-cursor" aria-hidden="true">_</span>
+        </p>
+        <p class="hero__role-static" id="typed-static">Cybersecurity Engineering Student @ TalTech</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="projects.html">View Projects</a>
+          <a class="btn" href="about.html">About Me</a>
+          <a class="btn" href="contact.html">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== QUICK SUMMARY ===== -->
+    <section class="section" aria-labelledby="sum-h">
+      <div class="section__head">
+        <span class="section__index">//</span>
+        <h2 id="sum-h" class="section__title">system summary</h2>
+      </div>
+      <ul class="facts">
+        <li><span class="k">ROLE</span><span class="v">Cybersecurity Engineering Student</span></li>
+        <li><span class="k">STACK</span><span class="v">C &amp; Python</span></li>
+        <li><span class="k">FOCUS</span><span class="v">Cybersecurity &amp; Networking</span></li>
+        <li><span class="k">CERT</span><span class="v">Certified in Cybersecurity (CC) — ISC2</span></li>
+        <li><span class="k">LOCATION</span><span class="v">Tallinn, Estonia</span></li>
+        <li><span class="k">STATUS</span><span class="v">Open to internships</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year">2026</span> Olivers Liepiņš</p>
+    <ul class="footer__nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </footer>
+
+  <button class="backtotop" type="button" aria-label="Back to top">&uarr;</button>
+</body>
+</html>

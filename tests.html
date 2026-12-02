@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — self-tests</title>
+  <style>
+    body { background:#05070a; color:#d6f5de; font-family:Consolas,monospace; padding:24px; line-height:1.6; }
+    h1 { color:#00ff41; }
+    .case { padding:7px 12px; border-left:3px solid #16301f; margin:5px 0; }
+    .pass { border-color:#00ff41; }
+    .fail { border-color:#ff3b3b; color:#ffb3b3; }
+    .summary { margin-top:18px; font-size:1.1rem; }
+    code { color:#27c052; }
+  </style>
+</head>
+<body>
+  <h1>// self-tests</h1>
+  <p>Fetches every page and asset and checks the multi-page structure, links and
+     behaviour. Serve over http:// (not file://) so <code>fetch</code> works.</p>
+  <div id="results" aria-live="polite">Running…</div>
+  <div class="summary" id="summary"></div>
+
+  <script>
+    (function () {
+      var results = document.getElementById("results");
+      var summary = document.getElementById("summary");
+      var tests = [];
+
+      function assert(name, ok) { tests.push({ name: name, ok: !!ok }); }
+
+      function render() {
+        results.innerHTML = "";
+        var passed = 0;
+        tests.forEach(function (t) {
+          if (t.ok) passed++;
+          var div = document.createElement("div");
+          div.className = "case " + (t.ok ? "pass" : "fail");
+          div.textContent = (t.ok ? "PASS  " : "FAIL  ") + t.name;
+          results.appendChild(div);
+        });
+        var all = passed === tests.length && tests.length > 0;
+        summary.textContent = passed + " / " + tests.length + " passed" +
+          (all ? "  ✓ ALL GREEN" : "  ✗ FAILURES");
+        summary.style.color = all ? "#00ff41" : "#ff3b3b";
+      }
+
+      var PAGES = ["index.html", "about.html", "projects.html", "contact.html"];
+      var parser = new DOMParser();
+
+      // Fetch a URL; returns {ok, text} and never throws.
+      function get(url) {
+        return fetch(url).then(function (r) {
+          return r.text().then(function (t) { return { ok: r.ok, text: t }; });
+        }).catch(function () { return { ok: false, text: "" }; });
+      }
+
+      Promise.all(PAGES.map(get)).then(function (res) {
+        var docs = {};
+        PAGES.forEach(function (p, i) {
+          assert("page " + p + " loads (HTTP ok)", res[i].ok);
+          docs[p] = parser.parseFromString(res[i].text, "text/html");
+        });
+
+        // Every page shares a 4-item nav, and each nav link targets an existing page.
+        PAGES.forEach(function (p) {
+          var d = docs[p];
+          if (!d) return;
+          var links = d.querySelectorAll(".nav__menu a");
+          assert(p + ": nav has 4 links", links.length === 4);
+          var broken = 0;
+          Array.prototype.forEach.call(links, function (a) {
+            var href = a.getAttribute("href");
+            if (PAGES.indexOf(href) === -1) broken++;
+          });
+          assert(p + ": no broken nav links", broken === 0);
+          // Exactly one active link marks the current page.
+          assert(p + ": one active nav item", d.querySelectorAll(".nav__menu a.is-active").length === 1);
+        });
+
+        // Home: hero + typing target + static fallback.
+        var home = docs["index.html"];
+        assert("home: hero typing target present", home && home.getElementById("typed"));
+        assert("home: static role fallback present", home && home.getElementById("typed-static"));
+
+        // Projects: 3 cards, all links real (no '#' / empty).
+        var proj = docs["projects.html"];
+        var cards = proj ? proj.querySelectorAll(".card") : [];
+        assert("projects: 3 cards", cards.length === 3);
+        var badLinks = 0;
+        Array.prototype.forEach.call(cards, function (c) {
+          var a = c.querySelector(".card__link");
+          var href = a && a.getAttribute("href");
+          if (!href || href === "#" || href.indexOf("http") !== 0) badLinks++;
+        });
+        assert("projects: all card links are real URLs", badLinks === 0);
+
+        // Contact: mailto with address + LinkedIn + GitHub.
+        var con = docs["contact.html"];
+        var mail = con && con.querySelector('a[href^="mailto:"]');
+        assert("contact: mailto present with address",
+          mail && mail.getAttribute("href").replace("mailto:", "").trim().length > 0);
+        assert("contact: LinkedIn link present", con && con.querySelector('a[href*="linkedin.com"]'));
+        assert("contact: GitHub link present", con && con.querySelector('a[href*="github.com"]'));
+
+        // No in-page anchor on any page points to a missing element (no broken #hrefs).
+        return Promise.resolve().then(function () {
+          PAGES.forEach(function (p) {
+            var d = docs[p];
+            if (!d) return;
+            var unresolved = 0;
+            Array.prototype.forEach.call(d.querySelectorAll('a[href^="#"]'), function (a) {
+              var id = a.getAttribute("href");
+              if (id && id !== "#" && !d.querySelector(id)) unresolved++;
+            });
+            assert(p + ": no broken in-page anchors", unresolved === 0);
+          });
+        });
+      }).then(function () {
+        // Shared assets resolve (no 404).
+        return Promise.all([get("styles/styles.css"), get("scripts/main.js")]).then(function (a) {
+          assert("styles/styles.css loads", a[0].ok && a[0].text.indexOf("--green") !== -1);
+          assert("scripts/main.js loads", a[1].ok && a[1].text.indexOf("initNav") !== -1);
+        });
+      }).then(render, function () {
+        results.textContent = "Test runner error — make sure you are serving over http://.";
+      });
+    })();
+  </script>
+</body>
+</html>
