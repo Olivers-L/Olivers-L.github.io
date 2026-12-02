@@ -22,7 +22,7 @@
     "Cybersecurity Engineering Student @ TalTech",
     "C & Python Developer",
     "Certified in Cybersecurity (CC) — ISC2",
-    "Open to internships & collaboration"
+    "Cybersecurity Intern @ Luminor"
   ];
 
   function showStaticRole() {
